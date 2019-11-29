@@ -177,7 +177,14 @@ project(":core") {
 }
 ```
 
-Les deux _project_ sont _:core_ et _:desktop_. Il n'y a rien de particulier indiqué entre les accolades qui suivent ces projets mis à part quelques dépendances. Dans le cadre de notre projet, nous faisons appel à une libraire externe à libGDX, l'outil [Texture Packer](https://github.com/libgdx/libgdx/wiki/Texture-packer), uniquement sous forme de code et non sous sa forme user-friendly. Dans notre code, on fait donc plusieurs fois appel à cette librairie et la compilation du programme ne peut se dérouler correctement qu'uniquement si la librairie, nommée _runnable-texturepacker_, est ajoutée au build. Pour ce faire on modifie la partie concernant le _:desktop_ du code du _build.gradle_ : 
+Les deux _project_ sont _:core_ et _:desktop_. Il n'y a rien de particulier indiqué entre les accolades qui suivent ces projets mis à part quelques dépendances. Pour aller chercher les _task_ supplémentaires à exécuter sur ces _project_, le fichier _setting.gradle_ comporte l'unique ligne suivante : 
+```groovy
+include 'desktop', 'core'
+```
+
+Et se charge donc de faire référence à deux fichiers de build que nous parcourrons dans les parties 3 et 4.
+
+Dans le cadre de notre projet, nous faisons appel à une libraire externe à libGDX, l'outil [Texture Packer](https://github.com/libgdx/libgdx/wiki/Texture-packer), uniquement sous forme de code et non sous sa forme user-friendly. Dans notre code, on fait donc plusieurs fois appel à cette librairie et la compilation du programme ne peut se dérouler correctement qu'uniquement si la librairie, nommée _runnable-texturepacker_, est ajoutée au build. Pour ce faire on modifie la partie concernant le _:desktop_ du code du _build.gradle_ : 
 ```groovy
 project(":desktop") {
     apply plugin: "java-library"
@@ -235,6 +242,70 @@ allprojects {
     }
 }
 ```
-De cette façon le build créé sera maintenant de la forme _build-sprint.1-build-HHmmss\_ddMMyyyy.jar_. Reste encore à modifier la première occurence de build afin d'afficher en lieu et place le véritable nom de notre projet : _"EzMaze"_. Ce dernier ajustement va nécessiter de s'aventurer encore un peu plus loin dans les fichiers de build de Gralde.
+De cette façon le build créé sera maintenant de la forme _build-sprint.1-build-HHmmss\_ddMMyyyy.jar_. Reste encore à modifier la première occurrence de build afin d'afficher en lieu et place le véritable nom de notre projet : _"EzMaze"_. Ce dernier ajustement va nécessiter de s'aventurer encore un peu plus loin dans les fichiers de build de Gralde.
+
+### 3- Le build.gradle du dossier _desktop_
+
+Le premier _project_ a être appelé dans le _build.gradle_ de la racine du projet est _project(":desktop")_. On a vu que les tâches qui s'exécutent dans ce _project_ sont en réalité définies dans un autre fichier de build, lequel est rattaché au build de la racine du projet par le fichier _settings.gradles_ et la commande
+```
+include 'desktop', 'core'
+```
+
+C'est par conséquent en se rendant dans le dossier _desktop_ que nous pouvons continuer notre expédition en terres gradleliennes. Ici, on trouve de nouveau un fichier _build.gradle_. Cette fois, il a la forme suivante : 
+```groovy
+apply plugin: "java"
+
+sourceCompatibility = 1.7
+sourceSets.main.java.srcDirs = [ "src/" ]
+sourceSets.main.resources.srcDirs = ["../core/assets"]
+
+project.ext.mainClassName = "com.mygdx.ezmaze.desktop.DesktopLauncher"
+project.ext.assetsDir = new File("../core/assets")
+
+task run(dependsOn: classes, type: JavaExec) {
+    main = project.mainClassName
+    classpath = sourceSets.main.runtimeClasspath
+    standardInput = System.in
+    workingDir = project.assetsDir
+    ignoreExitValue = true
+}
+
+task debug(dependsOn: classes, type: JavaExec) {
+    main = project.mainClassName
+    classpath = sourceSets.main.runtimeClasspath
+    standardInput = System.in
+    workingDir = project.assetsDir
+    ignoreExitValue = true
+    debug = true
+}
+
+task dist(type: Jar) {
+    manifest {
+        attributes 'Main-Class': project.mainClassName
+    }
+    from {
+        configurations.compileClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    with jar
+}
 
 
+dist.dependsOn classes
+```
+Dans ce fichier, on commence par charger certaines adresses de dossiers qui seront utiles par la suite. On repère immédiatement la présence de trois _task_ : une tâche _run_, une tâche _debug_ ainsi qu'une tâche _dist_. On pourra appeler l'une ou l'autre de ces _task_ depuis la commande lorsque nécessaire. La _task_ _run_ permettra de lancer directement le programme, la _task_ _debug_ permettra de lancer le programme en mode _debug = true_ et la _task_ _dist_ permettra de créer le fichier .jar. C'est donc cette dernière _task_ _dist_ qui nous intéresse dans le cadre du déploiement de notre projet. Et c'est aussi dans celle-ci que l'on va pouvoir remplacer la première itération du mot "build" dans le nom du .jar exécutable actuellement créé par l'outil de build : 
+```
+task dist(type: Jar) {
+    //On ajoute cette ligne pour spécifier le nom du build à créer !
+    baseName = "EzMaze"
+
+    manifest {
+        attributes 'Main-Class': project.mainClassName
+    }
+    from {
+        configurations.compileClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+    }
+    with jar
+}
+```
+
+Dorénavant, le fichier .jar exécutable créé par lancement du build est de la forme _EzMaze-sprint.1-build-HHmmss_ddMMyyyy_.
