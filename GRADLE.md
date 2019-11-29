@@ -24,13 +24,17 @@ CONCLUSION
 RÉFÉRENCES
 
 ## Intoduction
-<p>Dans ce document, on se propose une étude sommaire de l’outil de build _GRADLE_. On commencera par expliquer pourquoi nous sommes amenés à utiliser cet outil dans le cadre de l’utilisation de libGDX, ce qui nous permettra au passage de justifier de l’architecture -en terme d’arborescence des dossiers- de notre projet.</p>
-<p>La suite du document consistera en une navigation explicative au sein des différents fichiers nécessaires au bon fonctionnement du build. </p>
-<p>Au cours de cette navigation, on donnera un aperçu des difficultés et des bugs rencontrés tout au long de la mise en place de l’outil de build. Ce faisant, les diverses modifications apportées aux fichiers de build seront expliquées et justifiées.</p>
+Dans ce document, on se propose une étude sommaire de l’outil de build _GRADLE_. On commencera par expliquer pourquoi nous sommes amenés à utiliser cet outil dans le cadre de l’utilisation de libGDX, ce qui nous permettra au passage de justifier de l’architecture -en terme d’arborescence des dossiers- de notre projet.
+
+La suite du document consistera en une navigation explicative au sein des différents fichiers nécessaires au bon fonctionnement du build.
+
+Au cours de cette navigation, on donnera un aperçu des difficultés et des bugs rencontrés tout au long de la mise en place de l’outil de build. Ce faisant, les diverses modifications apportées aux fichiers de build seront expliquées et justifiées.
 
 ## I/ LibGDX : Une architecture imposée
-<p>LibGDX est un framework dont l’objectif est d’apporter une aide aux développeurs dans la création et le déploiement de jeux vidéos. Ce framework permet non-seulement de réaliser des jeux exécutables sur Desktop (Windows, Linux, …), mais offre aussi la possibilité de développer des jeux s’exécutant sur Android, différents iOS, ou dans des navigateurs web, par le biais d’HTML. </p>
-<p>Pour garantir le bon développement de projets qui peuvent être multi-plateforme, libGDX s’appuie sur l’arborescence de fichiers suivante :</p>
+
+LibGDX est un framework dont l’objectif est d’apporter une aide aux développeurs dans la création et le déploiement de jeux vidéos. Ce framework permet non-seulement de réaliser des jeux exécutables sur Desktop (Windows, Linux, …), mais offre aussi la possibilité de développer des jeux s’exécutant sur Android, différents iOS, ou dans des navigateurs web, par le biais d’HTML.
+
+Pour garantir le bon développement de projets qui peuvent être multi-plateforme, libGDX s’appuie sur l’arborescence de fichiers suivante :
 
       1. Un dossier “core” : qui contient toutes les informations importantes du logiciel, et en particulier la logique de jeu;
 
@@ -173,7 +177,64 @@ project(":core") {
 }
 ```
 
+Les deux _project_ sont _:core_ et _:desktop_. Il n'y a rien de particulier indiqué entre les accolades qui suivent ces projets mis à part quelques dépendances. Dans le cadre de notre projet, nous faisons appel à une libraire externe à libGDX, l'outil [Texture Packer](https://github.com/libgdx/libgdx/wiki/Texture-packer), uniquement sous forme de code et non sous sa forme user-friendly. Dans notre code, on fait donc plusieurs fois appel à cette librairie et la compilation du programme ne peut se dérouler correctement qu'uniquement si la librairie, nommée _runnable-texturepacker_, est ajoutée au build. Pour ce faire on modifie la partie concernant le _:desktop_ du code du _build.gradle_ : 
+```groovy
+project(":desktop") {
+    apply plugin: "java-library"
 
+    dependencies {
+        //On ajoute spécifiquement la ligne suivante : 
+	implementation files("libs/runnable-texturepacker.jar")
 
+        implementation project(":core")
+        api "com.badlogicgames.gdx:gdx-backend-lwjgl:$gdxVersion"
+        api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+        api "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
+        
+    }
+}
+```
+
+La librairie _runnable-texturepacker.jar_ devra donc être placée dans un dossier _libs_ lui-même situé dans le dossier _desktop_ de la racine du projet (le processus réel a été de créer le dossier _desktop/libs_ et d'y placer la librairie _runnable-texturepacker.jar_ lors du développement sous _eclipse_, puis d'ajouter en conséquence cette ligne d'implémentation, de sorte que la librairie soit trouvée au bon chemin).
+
+Pour l'instant, si l'on lance le build, on se retrouve avec un fichier de la forme _build-1.0.jar_. Ce nommage du fichier est doublement problématique. D'abord, si l'on réalise une modification dans le code et que l'on souhaite relancer le build, alors le fichier _build-0.1.jar_ est écrasé. En d'autre terme, toute version nouvelle écrase la précédente sans possibilité de conserver l'évolution des builds (sauf si l'on décide de les renommer à la main une fois créés...). D'autre part, il est clair que le nom donné au build ne convient absolument pas à notre projet et qu'il n'a pas de sens précis. 
+
+Pour répondre à ces deux problèmes, on commence par définir une nouvelle méthode dans le fichier _build.gradle_ de la racine du projet : 
+```groovy
+ def getDate(){
+	def date = new Date()
+	def formattedDate = date.format('HHmmss_ddMMyyyy')
+	return formattedDate
+}
+```
+
+La méthode _getDate()_ ainsi définie récupère la date courante sur la machine, et la formate de sorte qu'elle soit écrite sous la forme _HeureHeureMinuteMinuteSecondeSeconde\_JourJourMoisMoisAnneeAnnee_. Ce faisant on peut ajouter entre les accolades de _allprojects_ la spécification de la _version_ créée par le build en cours d'exécution : 
+```groovy
+allprojects {
+
+    //On se contente de remplacer 'version = "1.0"' par la ligne suivante :
+    version = "sprint.1-build-"+getDate()
+	
+    ext {
+		
+        appName = "ez-maze"
+        gdxVersion = '1.9.10'
+        roboVMVersion = '2.3.8'
+        box2DLightsVersion = '1.4'
+        ashleyVersion = '1.7.0'
+        aiVersion = '1.8.0'
+    }
+
+    repositories {
+        mavenLocal()
+        mavenCentral()
+        jcenter()
+        google()
+        maven { url "https://oss.sonatype.org/content/repositories/snapshots/" }
+        maven { url "https://oss.sonatype.org/content/repositories/releases/" }
+    }
+}
+```
+De cette façon le build créé sera maintenant de la forme _build-sprint.1-build-HHmmss\_ddMMyyyy.jar_. Reste encore à modifier la première occurence de build afin d'afficher en lieu et place le véritable nom de notre projet : _"EzMaze"_. Ce dernier ajustement va nécessiter de s'aventurer encore un peu plus loin dans les fichiers de build de Gralde.
 
 
