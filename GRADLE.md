@@ -18,6 +18,7 @@
 [    2. Le gradle-wrapper.properties](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#2--le-gradle-wrapperproperties)
 
 [    3. Le build.gradle de la racine du projet](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#3--le-buildgradle-de-la-racine-du-projet)
+
 [    4. Le build.gradle du dossier desktop](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#3--le-buildgradle-du-dossier-desktop)
 
 
