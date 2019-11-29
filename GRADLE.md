@@ -51,7 +51,124 @@ La racine du projet présente deux fichiers nommés _gradlew_ et _gradlew.bat_. 
 
 Dans les deux cas, le rôle du fichier est donc identique. On commence par aller chercher le jdk de java, on fait pour cela appel à la variable d’environnement système _JAVA\_HOME_. Il faut par conséquent avoir correctement configuré cette variable. Sur Windows, on recherchera dans le menu démarrer “variables environnement” et on se rendra sur :
 
+![VariablesEnvironnentSystème](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/variableEnvironnementSysteme.png)
 
+La fenêtre est alors la suivante : 
+
+
+On clique ensuite sur le bouton _Variables d’environnement…_ et dans la fenêtre qui s’ouvre on choisit le bouton _Nouvelle…_ . Une nouvelle fenêtre s’ouvre alors, où l’on peut entrer le nom et le chemin de notre variable d’environnement _JAVA\_HOME_ :
+
+Dans le fichier _gradlew.bat_, on a : 
+```batch
+@rem Set local scope for the variables with windows NT shell
+if "%OS%"=="Windows_NT" setlocal
+
+set DIRNAME=%~dp0
+if "%DIRNAME%" == "" set DIRNAME=.
+set APP_BASE_NAME=%~n0
+set APP_HOME=%DIRNAME%
+
+@rem Add default JVM options here. You can also use JAVA_OPTS and GRADLE_OPTS to pass JVM options to this script.
+set DEFAULT_JVM_OPTS="-Xmx64m" "-Xms64m"
+
+@rem Find java.exe
+if defined JAVA_HOME goto findJavaFromJavaHome
+
+set JAVA_EXE=java.exe
+%JAVA_EXE% -version >NUL 2>&1
+if "%ERRORLEVEL%" == "0" goto init
+
+echo.
+echo ERROR: JAVA_HOME is not set and no 'java' command could be found in your PATH.
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+:findJavaFromJavaHome
+set JAVA_HOME=%JAVA_HOME:"=%
+set JAVA_EXE=%JAVA_HOME%/bin/java.exe
+
+if exist "%JAVA_EXE%" goto init
+
+echo.
+echo ERROR: JAVA_HOME is set to an invalid directory: %JAVA_HOME%
+echo.
+echo Please set the JAVA_HOME variable in your environment to match the
+echo location of your Java installation.
+
+goto fail
+```
+
+On voit que l’on va à l’adresse de _JAVA\_HOME_ pour récupérer _java.exe_ dans le dossier /bin. Dans le cas où _JAVA\_HOME_ n’est pas trouvé, l’invite de commande renverra une erreur indiquant que le chemin est mal défini. Une erreur est aussi renvoyée dans le cas où _JAVA\_HOME_ est trouvée mais pointe sur une adresse ne correspondant pas au JDK attendu. 
+
+Si tout se déroule correctement, le code passe à la phase _init_ :
+```batch
+:init
+@rem Get command-line arguments, handling Windows variants
+
+if not "%OS%" == "Windows_NT" goto win9xME_args
+```
+Dans cette phase, on commence par vérifier la version de l’OS sur laquelle on est en train d’exécuter nos commandes. Cela permet de mettre à jour certaines variables si l’on ne se trouve pas sur l’OS attendu (Windows_NT, puisque l’on est dans le .bat qui ne concerne que Windows). Dans tous les cas, on arrive à l’étape _execute_ :
+```batch
+:execute
+@rem Setup the command line
+
+set CLASSPATH=%APP_HOME%\gradle\wrapper\gradle-wrapper.jar
+
+@rem Execute Gradle
+"%JAVA_EXE%" %DEFAULT_JVM_OPTS% %JAVA_OPTS% %GRADLE_OPTS% "-Dorg.gradle.appname=%APP_BASE_NAME%" -classpath "%CLASSPATH%" org.gradle.wrapper.GradleWrapperMain %CMD_LINE_ARGS%
+
+:end
+```
+On crée la variable _CLASSPATH_ qui pointe sur l'adresse du _graddle-wrapper.jar_, puis on se rend à cette adresse et on exécute le .jar pour démarrer la construction du build.
+
+### 2- Le gradle-wrapper.properties
+
+Pour exécuter le _graddle-wrapper.jar_, il va falloir consulter les propriétés avec lesquelles on veut lancer notre build sous Gradle. C'est pourquoi on trouve, dans le même dossier, un second fichier nommé _gradle-wrapper.properties_. Ce fichier contient les quelques lignes suivantes : 
+```groovy
+distributionBase=GRADLE_USER_HOME
+distributionPath=wrapper/dists
+distributionUrl=https\://services.gradle.org/distributions/gradle-5.4.1-bin.zip
+zipStoreBase=GRADLE_USER_HOME
+zipStorePath=wrapper/dists
+```
+
+La ligne qui nous intéresse particulièrement ici est la ligne définissant la variable _distributionUrl_. On peut en effet remarquer qu'elle va aller chercher la distribution 5.4.1 de gradle. Cependant, nous souhaitons utiliser la version 6.0.1, qui est plus récente et se comporte mieux avec libGDX. On remplace donc dans ce fichier la ligne concernée par une nouvelle ligne : 
+```groovy
+distributionUrl=https\://services.gradle.org/distributions/gradle-6.0.1-bin.zip
+```
+
+Gradle pourra enfin se lancer correctement et commencer la véritable tâche que l'on s'était proposée : déployer notre projet.
+
+### 3- Le build.gradle de la racine du projet
+
+Retournons dans la racine du projet. Cette fois, nous nous intéressons au fichier _build.gradle_. On peut réduire gradle à deux types de possibilités : soit il forme des projets (_project_), soit il exécute des tâches (_task_). En général, former un projet nécessite d'exécuter une à plusieurs tâches. Le fichier qui nous intéresse fait notamment référence à deux _project_ : 
+```groovy
+project(":desktop") {
+    apply plugin: "java-library"
+
+
+    dependencies {
+        implementation project(":core")
+        api "com.badlogicgames.gdx:gdx-backend-lwjgl:$gdxVersion"
+        api "com.badlogicgames.gdx:gdx-platform:$gdxVersion:natives-desktop"
+        api "com.badlogicgames.gdx:gdx-box2d-platform:$gdxVersion:natives-desktop"
+        
+    }
+}
+
+project(":core") {
+    apply plugin: "java-library"
+
+
+    dependencies {
+        api "com.badlogicgames.gdx:gdx:$gdxVersion"
+        api "com.badlogicgames.gdx:gdx-box2d:$gdxVersion"
+        
+    }
+}
+```
 
 
 
