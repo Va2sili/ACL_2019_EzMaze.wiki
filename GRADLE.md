@@ -308,3 +308,41 @@ task dist(type: Jar) {
 ```
 
 Dorénavant, le fichier .jar exécutable créé par lancement du build est de la forme _EzMaze-sprint.1-build-HHmmss_ddMMyyyy_.
+
+### 5- Le build.gradle du dossier _core_
+
+Si on lance à présent le build avec gradle en utilisant l'option _--debug_ ou l'option _--info_, on se rend compte qu'il demeure quelques erreurs lors de la lecture des classes. Une attention particulière aux messages d'erreurs affichés permet de se rendre compte que ces erreurs proviennent en fait uniquement des commentaires faits tout au long du code. Plus particulièrement, ce sont certains caractères spécifique propre au français (comme les accents par exemple) qui semble provoquer l'apparition d'erreurs (négligeables mais tout de même présentes) dans le déploiement du projet. 
+
+Le _build.gradle_ du dossier _core_ présente le code suivant : 
+```groovy
+apply plugin: "java"
+
+sourceCompatibility = 1.7
+[compileJava, compileTestJava]*.options*.encoding = 'UTF-8'
+
+sourceSets.main.java.srcDirs = [ "src/" ]
+```
+
+Puisque l'ensemble des classes composant le projet se trouvent dans les sous-dossiers du dossier _core_ (par construction sur _eclipse_), on est bien obligé d'utiliser le plugin _"java"_ et de lancer les compilations avec le compilateur java. Cependant, l'encoding ici proposé, _'UTF-8'_, ne correspond en fait pas à celui utilisé au sein d'_eclipse_. On choisit donc l'encoding adapté _'Cp1552'_, et les erreurs de lecture sont dès lors absentes.
+
+A ce stade, après avoir réaliser toutes les opérations indiquées au-dessus dans cette page, on est finalement en mesure de lancer l'outil de build avec gradle sans obtenir d'erreur. OUF !
+
+### 6- Et c'est pas fini !
+
+Mais cependant, si l'on a l'intention d'utiliser l'exécutable .jar que l'on vient de créer (et on a effectivement l'intention de le faire, sinon à quoi bon avoir fait tout ce qui précède...) on risque d'avoir une mauvaise surprise. En effet, au double-clic la fenêtre de jeu se lance effectivement, mais seulement pour quelques secondes avant de se refermer ! Que s'est-il passé ?
+
+Pour le savoir, on réessaie l'exécution du build .jar à partir du shell. Cette fois, on a accès à l'erreur qui provoque la fermeture de la fenêtre. Il s'agit d'un problème dans la résolution de certains chemins d'adresse relatifs qui ne fonctionnent plus dans le .jar. En particulier, c'est le chargement des images qui pose problème. Pour mieux comprendre, on décide de jeter un coup d'oeil à l'intérieur du .jar, en utilisant 7zip ou WinRAR par exemple. 
+
+![dansLeJar](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/dansLeJar.png)
+
+On remarque que les images sont pourtant bien là ! 
+
+Pour remédier à ce problème, c'est donc le code java qu'il faut modifier. Pour ce faire, on indique à _eclipse_ que le dossier _assets_ du dossier _core_ constitue sont dossier de travail (_Working Directory_). On remarquera que c'est aussi ce qui est fait dans le fichier _desktop/build.gradle_ où l'on a : 
+```groovy
+project.ext.mainClassName = "com.mygdx.ezmaze.desktop.DesktopLauncher"
+project.ext.assetsDir = new File("../core/assets");
+
+//Puis plus loin dans le code : 
+workingDir = assetsDir
+```
+On modifie ensuite les chemins utilisés en java en considérant que l'on se trouve déjà dans le dossier _core/assets_. Cette fois, on peut lancer le .jar exécutable du projet correctement : la fenêtre de jeu reste ouverte et toutes les commandes répondent comme espéré.
