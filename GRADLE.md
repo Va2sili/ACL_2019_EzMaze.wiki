@@ -55,8 +55,11 @@ Dans les deux cas, le rôle du fichier est donc identique. On commence par aller
 
 La fenêtre est alors la suivante : 
 
+![FenetreVariableEnvironnement](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/fenetreVariableSysteme.png)
 
 On clique ensuite sur le bouton _Variables d’environnement…_ et dans la fenêtre qui s’ouvre on choisit le bouton _Nouvelle…_ . Une nouvelle fenêtre s’ouvre alors, où l’on peut entrer le nom et le chemin de notre variable d’environnement _JAVA\_HOME_ :
+
+![CreerJAVA_HOME](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/fenetreNouvelleVariable.png)
 
 Dans le fichier _gradlew.bat_, on a : 
 ```batch
