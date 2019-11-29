@@ -21,6 +21,9 @@
 
 [    4. Le build.gradle du dossier desktop](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#4--le-buildgradle-du-dossier-desktop)
 
+[5- Le build.gradle du dossier core](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#5--le-buildgradle-du-dossier-core)
+
+[6- Et c'est pas fini !](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#6--et-cest-pas-fini-)
 
 ## Intoduction
 Dans ce document, on se propose une étude sommaire de l’outil de build _GRADLE_. On commencera par expliquer pourquoi nous sommes amenés à utiliser cet outil dans le cadre de l’utilisation de libGDX, ce qui nous permettra au passage de justifier de l’architecture -en terme d’arborescence des dossiers- de notre projet.
