@@ -7,21 +7,19 @@
 <p>2019 ACL-ENSEM-ISN2A</p>
 
 ## Sommaire
-INTRODUCTION
+[INTRODUCTION](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#intoduction)
 
-HYPOTHÈSE
+[I/ LibGDX : Une architecture imposée](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#i-libgdx--une-architecture-impos%C3%A9e)
 
-MATÉRIEL
+[II/ Gradle & notre projet : parcours des différents fichiers](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#ii-gradle--notre-projet--parcours-des-diff%C3%A9rents-fichiers)
 
-PROCÉDURE
+[    1. Les Gradlew](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#1--les-gradlew)
 
-DONNÉES
+[    2. Le gradle-wrapper.properties](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#2--le-gradle-wrapperproperties)
 
-RÉSULTATS
+[    3. Le build.gradle de la racine du projet](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#3--le-buildgradle-de-la-racine-du-projet)
+[    4. Le build.gradle du dossier desktop](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/GRADLE#3--le-buildgradle-du-dossier-desktop)
 
-CONCLUSION
-
-RÉFÉRENCES
 
 ## Intoduction
 Dans ce document, on se propose une étude sommaire de l’outil de build _GRADLE_. On commencera par expliquer pourquoi nous sommes amenés à utiliser cet outil dans le cadre de l’utilisation de libGDX, ce qui nous permettra au passage de justifier de l’architecture -en terme d’arborescence des dossiers- de notre projet.
@@ -244,7 +242,7 @@ allprojects {
 ```
 De cette façon le build créé sera maintenant de la forme _build-sprint.1-build-HHmmss\_ddMMyyyy.jar_. Reste encore à modifier la première occurrence de build afin d'afficher en lieu et place le véritable nom de notre projet : _"EzMaze"_. Ce dernier ajustement va nécessiter de s'aventurer encore un peu plus loin dans les fichiers de build de Gralde.
 
-### 3- Le build.gradle du dossier _desktop_
+### 4- Le build.gradle du dossier _desktop_
 
 Le premier _project_ a être appelé dans le _build.gradle_ de la racine du projet est _project(":desktop")_. On a vu que les tâches qui s'exécutent dans ce _project_ sont en réalité définies dans un autre fichier de build, lequel est rattaché au build de la racine du projet par le fichier _settings.gradles_ et la commande
 ```
