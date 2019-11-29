@@ -326,7 +326,7 @@ sourceCompatibility = 1.7
 sourceSets.main.java.srcDirs = [ "src/" ]
 ```
 
-Puisque l'ensemble des classes composant le projet se trouvent dans les sous-dossiers du dossier _core_ (par construction sur _eclipse_), on est bien obligé d'utiliser le plugin _"java"_ et de lancer les compilations avec le compilateur java. Cependant, l'encoding ici proposé, _'UTF-8'_, ne correspond en fait pas à celui utilisé au sein d'_eclipse_. On choisit donc l'encoding adapté _'Cp1552'_, et les erreurs de lecture sont dès lors absentes.
+Puisque l'ensemble des classes composant le projet se trouvent dans les sous-dossiers du dossier _core_ (par construction sur _eclipse_), on est bien obligé d'utiliser le plugin _"java"_ et de lancer les compilations avec le compilateur java. Cependant, l'encoding ici proposé, _'UTF-8'_, ne correspond en fait pas à celui utilisé au sein d'_eclipse_. On choisit donc l'encoding adapté _'Cp1252'_, et les erreurs de lecture sont dès lors absentes.
 
 A ce stade, après avoir réaliser toutes les opérations indiquées au-dessus dans cette page, on est finalement en mesure de lancer l'outil de build avec gradle sans obtenir d'erreur. OUF !
 
