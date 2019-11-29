@@ -1,0 +1,38 @@
+# LibGDX - Outils de Build
+<p>Première approche de Gradle & configuration pour notre projet</p>
+<p>François-Marchal Marius - Guehi Carl - LeBihan Willam - Poujon Adrien</p>
+<p>2019 ACL-ENSEM-ISN2A</p>
+
+## Sommaire
+INTRODUCTION
+HYPOTHÈSE
+MATÉRIEL
+PROCÉDURE
+DONNÉES
+INSÉREZ VOTRE TEXTE ICI
+INSÉREZ VOTRE TEXTE ICI
+RÉSULTATS
+CONCLUSION
+RÉFÉRENCES
+
+## Intoduction
+<p>Dans ce document, on se propose une étude sommaire de l’outil de build GRADLE. On commencera par expliquer pourquoi nous sommes amenés à utiliser cet outil dans le cadre de l’utilisation de libGDX, ce qui nous permettra au passage de justifier de l’architecture -en terme d’arborescence des dossiers- de notre projet.</p>
+<p>La suite du document consistera en une navigation explicative au sein des différents fichiers nécessaires au bon fonctionnement du build. </p>
+<p>Au cours de cette navigation, on donnera un aperçu des difficultés et des bugs rencontrés tout au long de la mise en place de l’outil de build. Ce faisant, les diverses modifications apportées aux fichiers de build seront expliquées et justifiées.</p>
+
+## I/ LibGDX : Une architecture imposée
+<p>LibGDX est un framework dont l’objectif est d’apporter une aide aux développeurs dans la création et le déploiement de jeux vidéos. Ce framework permet non-seulement de réaliser des jeux exécutables sur Desktop (Windows, Linux, …), mais offre aussi la possibilité de développer des jeux s’exécutant sur Android, différents iOS, ou dans des navigateurs web, par le biais d’HTML. </p>
+<p>Pour garantir le bon développement de projets qui peuvent être multi-plateforme, libGDX s’appuie sur l’arborescence de fichiers suivante :</p>
+
+      1. Un dossier “core” : qui contient toutes les informations importantes du logiciel, et en particulier la logique de jeu;
+
+      2. Un dossier par plateforme de développement, par exemple “Desktop” : qui contient une unique classe pour mettre en place le Launcher propre à la plateforme qui nous intéresse;
+
+      3. Un dossier “Gradle” : qui contient les informations importantes pour Gradle, notamment la version qui est utilisée
+
+Dans notre cas on se retrouve donc avec une racine de projet qui se présente comme sur l’image suivant :
+
+
+
+
+
