@@ -44,6 +44,14 @@ Dans notre cas on se retrouve donc avec une racine de projet qui se présente co
 
 On voit que le _SETUP_ par défaut de libGDX inclut en outre les fichiers nécessaires au déploiement du projet, basés sur l’outil de build Gradle. C’est parce que libGDX utilise par défaut l’outil de build Gradle que nous serons amenés au cours de ce projet à l’utiliser à notre tour. En effet, en ne nous éloignant pas excessivement de la structure normale d’un projet libGDX, nous pourrons plus facilement trouver de l’aide si rencontrons des difficultés dans la suite du projet. Au contraire, choisir une configuration exotique par rapport au _SETUP_ traditionnel de libGDX pourrait nous faire perdre du temps en faisant apparaître des erreurs dont la ou les sources ne seraient pas facilement identifiables.
 
+## II/ Gradle & notre projet : parcours des différents fichiers
+### 1- Les Gradlew
+
+La racine du projet présente deux fichiers nommés _gradlew_ et _gradlew.bat_. Le premier fichier permet de démarrer l’outil de build Gradle dans le cas où l’on se trouve sur une machine Unix, le second (le .bat) permet de faire de même mais dans un environnement Windows.
+
+Dans les deux cas, le rôle du fichier est donc identique. On commence par aller chercher le jdk de java, on fait pour cela appel à la variable d’environnement système _JAVA\_HOME_. Il faut par conséquent avoir correctement configuré cette variable. Sur Windows, on recherchera dans le menu démarrer “variables environnement” et on se rendra sur :
+
+
 
 
 
