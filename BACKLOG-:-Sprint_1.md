@@ -1,10 +1,10 @@
 # BACKLOG : SPRINT 1
 
+[color=#26B260]Priorité élevée[/color]
+ 
+[color=#26B260]Priorité moyenne[/color] 
 
-
-Priorité élevée
-Priorité moyenne
-Priorité faible
+[color=#26B260]Priorité moyenne[/color]
 
 # SPRINT 1
 
