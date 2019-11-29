@@ -1,5 +1,8 @@
 # LibGDX - Outils de Build
 <p>Première approche de Gradle & configuration pour notre projet</p>
+
+![GRADLE](https://github.githubassets.com/images/icons/actions/gradle.svg)
+
 <p>François-Marchal Marius - Guehi Carl - LeBihan Willam - Poujon Adrien</p>
 <p>2019 ACL-ENSEM-ISN2A</p>
 
