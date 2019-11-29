@@ -24,7 +24,7 @@ CONCLUSION
 RÉFÉRENCES
 
 ## Intoduction
-<p>Dans ce document, on se propose une étude sommaire de l’outil de build GRADLE. On commencera par expliquer pourquoi nous sommes amenés à utiliser cet outil dans le cadre de l’utilisation de libGDX, ce qui nous permettra au passage de justifier de l’architecture -en terme d’arborescence des dossiers- de notre projet.</p>
+<p>Dans ce document, on se propose une étude sommaire de l’outil de build _GRADLE_. On commencera par expliquer pourquoi nous sommes amenés à utiliser cet outil dans le cadre de l’utilisation de libGDX, ce qui nous permettra au passage de justifier de l’architecture -en terme d’arborescence des dossiers- de notre projet.</p>
 <p>La suite du document consistera en une navigation explicative au sein des différents fichiers nécessaires au bon fonctionnement du build. </p>
 <p>Au cours de cette navigation, on donnera un aperçu des difficultés et des bugs rencontrés tout au long de la mise en place de l’outil de build. Ce faisant, les diverses modifications apportées aux fichiers de build seront expliquées et justifiées.</p>
 
@@ -34,14 +34,15 @@ RÉFÉRENCES
 
       1. Un dossier “core” : qui contient toutes les informations importantes du logiciel, et en particulier la logique de jeu;
 
-      2. Un dossier par plateforme de développement, par exemple “Desktop” : qui contient une unique classe pour mettre en place le Launcher propre à la plateforme qui nous intéresse;
+      2. Un dossier par plateforme de développement, par exemple _“Desktop”_ : qui contient une unique classe pour mettre en place le Launcher propre à la plateforme qui nous intéresse;
 
-      3. Un dossier “Gradle” : qui contient les informations importantes pour Gradle, notamment la version qui est utilisée
+      3. Un dossier _“Gradle”_ : qui contient les informations importantes pour Gradle, notamment la version qui est utilisée
 
-Dans notre cas on se retrouve donc avec une racine de projet qui se présente comme sur l’image suivant :
+Dans notre cas on se retrouve donc avec une racine de projet qui se présente comme sur l’image suivante :
 
+![rootProjet](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/rootProjet.png)
 
-On voit que le SETUP par défaut de libGDX inclut en outre les fichiers nécessaires au déploiement du projet, basés sur l’outil de build Gradle. C’est parce que libGDX utilise par défaut l’outil de build Gradle que nous serons amenés au cours de ce projet à l’utiliser à notre tour. En effet, en ne nous éloignant pas excessivement de la structure normale d’un projet libGDX, nous pourrons plus facilement trouver de l’aide si rencontrons des difficultés dans la suite du projet. Au contraire, choisir une configuration exotique par rapport au SETUP traditionnel de libGDX pourrait nous faire perdre du temps en faisant apparaître des erreurs dont la ou les sources ne seraient pas facilement identifiables.
+On voit que le _SETUP_ par défaut de libGDX inclut en outre les fichiers nécessaires au déploiement du projet, basés sur l’outil de build Gradle. C’est parce que libGDX utilise par défaut l’outil de build Gradle que nous serons amenés au cours de ce projet à l’utiliser à notre tour. En effet, en ne nous éloignant pas excessivement de la structure normale d’un projet libGDX, nous pourrons plus facilement trouver de l’aide si rencontrons des difficultés dans la suite du projet. Au contraire, choisir une configuration exotique par rapport au _SETUP_ traditionnel de libGDX pourrait nous faire perdre du temps en faisant apparaître des erreurs dont la ou les sources ne seraient pas facilement identifiables.
 
 
 
