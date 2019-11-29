@@ -5,14 +5,19 @@
 
 ## Sommaire
 INTRODUCTION
+
 HYPOTHÈSE
+
 MATÉRIEL
+
 PROCÉDURE
+
 DONNÉES
-INSÉREZ VOTRE TEXTE ICI
-INSÉREZ VOTRE TEXTE ICI
+
 RÉSULTATS
+
 CONCLUSION
+
 RÉFÉRENCES
 
 ## Intoduction
@@ -31,6 +36,10 @@ RÉFÉRENCES
       3. Un dossier “Gradle” : qui contient les informations importantes pour Gradle, notamment la version qui est utilisée
 
 Dans notre cas on se retrouve donc avec une racine de projet qui se présente comme sur l’image suivant :
+
+
+On voit que le SETUP par défaut de libGDX inclut en outre les fichiers nécessaires au déploiement du projet, basés sur l’outil de build Gradle. C’est parce que libGDX utilise par défaut l’outil de build Gradle que nous serons amenés au cours de ce projet à l’utiliser à notre tour. En effet, en ne nous éloignant pas excessivement de la structure normale d’un projet libGDX, nous pourrons plus facilement trouver de l’aide si rencontrons des difficultés dans la suite du projet. Au contraire, choisir une configuration exotique par rapport au SETUP traditionnel de libGDX pourrait nous faire perdre du temps en faisant apparaître des erreurs dont la ou les sources ne seraient pas facilement identifiables.
+
 
 
 
