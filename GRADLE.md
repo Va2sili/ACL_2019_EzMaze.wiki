@@ -46,7 +46,7 @@ Pour garantir le bon développement de projets qui peuvent être multi-plateform
 
 Dans notre cas on se retrouve donc avec une racine de projet qui se présente comme sur l’image suivante :
 
-![rootProjet](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/rootProjet.png)
+![rootProjet](https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/rootProjet.png)
 
 On voit que le _SETUP_ par défaut de libGDX inclut en outre les fichiers nécessaires au déploiement du projet, basés sur l’outil de build Gradle. C’est parce que libGDX utilise par défaut l’outil de build Gradle que nous serons amenés au cours de ce projet à l’utiliser à notre tour. En effet, en ne nous éloignant pas excessivement de la structure normale d’un projet libGDX, nous pourrons plus facilement trouver de l’aide si rencontrons des difficultés dans la suite du projet. Au contraire, choisir une configuration exotique par rapport au _SETUP_ traditionnel de libGDX pourrait nous faire perdre du temps en faisant apparaître des erreurs dont la ou les sources ne seraient pas facilement identifiables.
 
@@ -57,15 +57,15 @@ La racine du projet présente deux fichiers nommés _gradlew_ et _gradlew.bat_. 
 
 Dans les deux cas, le rôle du fichier est donc identique. On commence par aller chercher le jdk de java, on fait pour cela appel à la variable d’environnement système _JAVA\_HOME_. Il faut par conséquent avoir correctement configuré cette variable. Sur Windows, on recherchera dans le menu démarrer “variables environnement” et on se rendra sur :
 
-![VariablesEnvironnentSystème](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/variableEnvironnementSysteme.png)
+![VariablesEnvironnentSystème](https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/variableEnvironnementSysteme.png)
 
 La fenêtre est alors la suivante : 
 
-![FenetreVariableEnvironnement](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/fenetreVariableSysteme.png)
+![FenetreVariableEnvironnement](https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/fenetreVariableSysteme.png)
 
 On clique ensuite sur le bouton _Variables d’environnement…_ et dans la fenêtre qui s’ouvre on choisit le bouton _Nouvelle…_ . Une nouvelle fenêtre s’ouvre alors, où l’on peut entrer le nom et le chemin de notre variable d’environnement _JAVA\_HOME_ :
 
-![CreerJAVA_HOME](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/fenetreNouvelleVariable.png)
+![CreerJAVA_HOME](https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/fenetreNouvelleVariable.png)
 
 Dans le fichier _gradlew.bat_, on a : 
 ```batch
@@ -336,7 +336,7 @@ Mais cependant, si l'on a l'intention d'utiliser l'exécutable .jar que l'on vie
 
 Pour le savoir, on réessaie l'exécution du build .jar à partir du shell. Cette fois, on a accès à l'erreur qui provoque la fermeture de la fenêtre. Il s'agit d'un problème dans la résolution de certains chemins d'adresse relatifs qui ne fonctionnent plus dans le .jar. En particulier, c'est le chargement des images qui pose problème. Pour mieux comprendre, on décide de jeter un coup d'oeil à l'intérieur du .jar, en utilisant 7zip ou WinRAR par exemple. 
 
-![dansLeJar](https://github.com/Va2sili/ACL_2019_EzMaze/blob/master/Images_WIKI/dansLeJar.png)
+![dansLeJar](https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/dansLeJar.png)
 
 On remarque que les images sont pourtant bien là ! 
 
