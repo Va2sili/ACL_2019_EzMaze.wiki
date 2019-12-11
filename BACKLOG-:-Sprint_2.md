@@ -4,6 +4,8 @@ Pour ce deuxième sprint, on se propose d'abord d'améliorer le système de mons
 
 En outre, on voudrait aussi mettre en place une interface graphique utilisateur (GUI) qui permette d'afficher le temps écoulé depuis le début du jeu, le nombre de monstres battus ainsi que le nombre de résurrections restantes pour le personnage. Enfin, on voudrait améliorer l'affichage du jeu en permettant au personnage de modifier son orientation suivant la direction qu'il suit (l'image du personnage changerait).
 
+## SPRINT 1 - Héritage des objectifs non-atteints
+
 ## SPRINT 2
 On définit ci-après, par ordre de priorité les caractéristiques à mettre en place.
 
