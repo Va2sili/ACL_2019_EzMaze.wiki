@@ -6,6 +6,9 @@ En outre, on voudrait aussi mettre en place une interface graphique utilisateur 
 
 ## SPRINT 1 - Héritage des objectifs non-atteints
 
+1. Il ne se passe actuellement rien lorsque monstre et joueur se rencontrent;
+2. Les monstres sont sont pas actuellement capables de se déplacer;
+
 ## SPRINT 2
 On définit ci-après, par ordre de priorité les caractéristiques à mettre en place.
 
