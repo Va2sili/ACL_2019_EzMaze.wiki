@@ -17,7 +17,7 @@ On définit ci-après, par ordre de priorité les caractéristiques à mettre en
 
 
 ## Diagramme de classes
-![https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/ClassesSprint2.png?raw=true](ClassesSprint2)
+![ClassesSprint2](https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/ClassesSprint2.png)
 ### GUI
 On ajoute :
 Une inner-class _policeEcriture_ à la class Assets. Et on définit 3 typographies (petit, moyen, gros). Pour utiliser ce nouvel Asset, On ajoute un attribut _OrthographicCamera cameraEcriture_ dans notre WorldRenderer. On y associe autant de méthodes que nécessaire : une méthode pour l'affichage de chaque élément.
