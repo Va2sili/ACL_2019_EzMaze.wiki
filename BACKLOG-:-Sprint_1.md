@@ -10,3 +10,5 @@ On définit ci-après, par ordre de priorité les caractéristiques à mettre en
 2. On ne peut pas traverser les murs
 3. Case trésor pour gagner, finir le jeu
 4. Instancier des monstres et déplacement
+
+## Diagramme de séquence pour le déplacement
