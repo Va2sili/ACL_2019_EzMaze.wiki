@@ -12,3 +12,8 @@ On définit ci-après, par ordre de priorité les caractéristiques à mettre en
 4. Instancier des monstres et déplacement
 
 ## Diagramme de séquence pour le déplacement
+
+## Rétrospective
+A la fin de ce premier sprint, on peut voir que seuls deux fonctionnalités sur quatre ont pu être effectivement implémentées. Cela traduit une ambition trop importante de notre part et nécessitera donc une correction de nos projections pour la suite du projet.
+
+En outre, on a aussi pu voir que l'organisation pouvait poser problème. En particulier, nous n'avons pas su profiter pleinement de l’outil de travail de groupe que constitue GitHub. En effet, notre manque d'expérience avec la plateforme de travail nous a grandement ralenti dans l'avancement de notre projet. C'est pour cela que la case de fin ne figure pas dans la version délivrée : il y a eu des difficultés pour push cette modification du projet. A plusieurs reprises, pour éviter les difficultés, nous sommes passés par l'utilisation d'un système D par clef USB. Dans la suite du projet, nous devrions être plus apte à utiliser GitHub et cela pourra faciliter notre travail.
