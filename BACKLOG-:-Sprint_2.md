@@ -20,6 +20,7 @@ On définit ci-après, par ordre de priorité les caractéristiques à mettre en
 
 
 ## Diagramme de classes
+__Faire clic-droit ouvrir dans un nouvel onglet pour avoir un aperçu plus détaillé !__
 ![ClassesSprint2](https://github.com/Sutcenes/EzMazeWikiSource/blob/master/Images_WIKI/ClassesSprint2.png)
 ### GUI
 On ajoute :
