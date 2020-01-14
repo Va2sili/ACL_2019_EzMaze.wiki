@@ -6,3 +6,4 @@
 
 * [Sprint 1](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/BACKLOG-:-Sprint_1#backlog--sprint-1)
 * [Sprint 2](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/BACKLOG-:-Sprint_2)
+* [Sprint 3](https://github.com/Va2sili/ACL_2019_EzMaze/wiki/BACKLOG-:-Sprint_3#backlog--sprint-3)
